@@ -93,6 +93,25 @@ link_package() {
 
   say "Linking $pkg"
   stow --dir="$DOTFILES" --target="$HOME" --restow "$pkg"
+
+  if [[ "$pkg" == rex ]]; then
+    setup_rex_skill
+  fi
+}
+
+# Install Rex's agent skill and hooks (Claude Code, Codex, ...). Safe to re-run.
+setup_rex_skill() {
+  local rex
+  rex="$(command -v rex || true)"
+  if [[ -z "$rex" ]]; then
+    rex="$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex"
+  fi
+  if [[ ! -x "$rex" ]]; then
+    say "Rex not installed; skipping 'rex skill setup' (run it after installing Rex)"
+    return 0
+  fi
+  say "Installing Rex agent skill"
+  "$rex" skill setup || say "'rex skill setup' failed (see above), continuing anyway"
 }
 
 # --- main -------------------------------------------------------------------

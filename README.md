@@ -11,7 +11,7 @@ Managed with [GNU stow](https://www.gnu.org/software/stow/). Each top-level dire
 | `starship` | `~/.config/starship.toml`                  |
 | `nvim`     | `~/.config/nvim/` (LazyVim)                |
 | `ghostty`  | `~/.config/ghostty/config.ghostty`         |
-| `rex`      | `~/.config/rex/init.lua`                   |
+| `rex`      | `~/.config/rex/init.lua`; also runs `rex skill setup` (agent skill + hooks) if Rex is installed |
 | `lazygit`  | `~/Library/Application Support/lazygit/config.yml` (delta pager, `\|` cycles inline/side-by-side) |
 
 ## New machine
