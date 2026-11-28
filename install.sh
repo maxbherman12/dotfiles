@@ -13,7 +13,7 @@
 set -euo pipefail
 
 DOTFILES="$(cd "$(dirname "$0")" && pwd)"
-PACKAGES=(zsh git bin starship nvim ghostty lazygit)
+PACKAGES=(zsh git bin starship nvim ghostty rex lazygit)
 STAMP="$(date +%Y%m%d-%H%M%S)"
 
 say() { printf '\033[1;34m==>\033[0m %s\n' "$*"; }

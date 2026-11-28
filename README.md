@@ -11,6 +11,7 @@ Managed with [GNU stow](https://www.gnu.org/software/stow/). Each top-level dire
 | `starship` | `~/.config/starship.toml`                  |
 | `nvim`     | `~/.config/nvim/` (LazyVim)                |
 | `ghostty`  | `~/.config/ghostty/config.ghostty`         |
+| `rex`      | `~/.config/rex/init.lua`                   |
 | `lazygit`  | `~/Library/Application Support/lazygit/config.yml` (delta pager, `\|` cycles inline/side-by-side) |
 
 ## New machine
