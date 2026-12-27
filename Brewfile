@@ -15,6 +15,10 @@ brew "eza"
 brew "bat"
 brew "git-delta"
 brew "difftastic"
+brew "dust"
+brew "glow"
+brew "fastfetch"
+brew "atuin"
 
 # Neovim / LazyVim
 brew "neovim"

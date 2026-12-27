@@ -1,0 +1,27 @@
+// ~/.config/fastfetch/config.jsonc — managed by ~/dotfiles (stow package: fastfetch)
+// Box layout based on fastfetch's examples/20. {$1} jumps to the right border.
+// Public IP and weather are looked up online (weather is located by IP).
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": null,
+  "display": {"separator": "\u001b[90m│\u001b[0m", "key": {"width": 20}, "size": {"ndigits": 1, "binaryPrefix": "iec"}, "bar": {"border": null, "char": {"elapsed": "━", "total": "─"}, "width": 12}, "constants": ["\u001b[60G"]},
+  "modules": [
+    {"type": "custom", "format": "\u001b[90m╭─ \u001b[0m\u001b[1;34mSystem\u001b[0m\u001b[90m ─────────────────────────────────────────────────╮\u001b[0m"},
+    {"type": "title", "key": "\u001b[90m│\u001b[0m  \u001b[34m  User{$1}", "format": "{user-name}"},
+    {"type": "host", "key": "\u001b[90m│\u001b[0m  \u001b[34m  Machine{$1}", "format": "{name~0,11}"},
+    {"type": "uptime", "key": "\u001b[90m│\u001b[0m  \u001b[34m  Uptime{$1}", "format": "{formatted:38}"},
+    {"type": "datetime", "key": "\u001b[90m│\u001b[0m  \u001b[34m  Date{$1}", "format": "{weekday-short} {month-name-short} {day-in-month}, {hour-12}:{minute-pretty} {am-pm}"},
+    {"type": "weather", "key": "\u001b[90m│\u001b[0m  \u001b[34m  Weather{$1}", "format": "{result:38}", "timeout": 2000, "outputFormat": "%C,+%t"},
+    {"type": "custom", "format": "\u001b[90m├─ \u001b[0m\u001b[1;36mNetwork\u001b[0m\u001b[90m ────────────────────────────────────────────────┤\u001b[0m"},
+    {"type": "wifi", "key": "\u001b[90m│\u001b[0m  \u001b[36m  Wi-Fi{$1}", "format": "{ssid:24} ({signal-quality})", "percent": {"type": ["num"]}},
+    {"type": "localip", "key": "\u001b[90m│\u001b[0m  \u001b[36m  Local IP{$1}", "format": "{ipv4}", "showPrefixLen": false, "defaultRouteOnly": true},
+    {"type": "publicip", "key": "\u001b[90m│\u001b[0m  \u001b[36m  Public IP{$1}", "format": "{ip}", "timeout": 2000},
+    {"type": "custom", "format": "\u001b[90m├─ \u001b[0m\u001b[1;35mResources\u001b[0m\u001b[90m ──────────────────────────────────────────────┤\u001b[0m"},
+    {"type": "cpuusage", "key": "\u001b[90m│\u001b[0m  \u001b[35m  CPU{$1}", "format": "{avg-bar} {avg<4}", "percent": {"type": ["num", "bar"]}},
+    {"type": "memory", "key": "\u001b[90m│\u001b[0m  \u001b[35m  Memory{$1}", "format": "{percentage-bar} {percentage<4} {used} / {total}", "percent": {"type": ["num", "bar"]}},
+    {"type": "swap", "key": "\u001b[90m│\u001b[0m  \u001b[35m  Swap{$1}", "format": "{percentage-bar} {percentage<4} {used} / {total}", "percent": {"type": ["num", "bar"]}},
+    {"type": "disk", "key": "\u001b[90m│\u001b[0m  \u001b[35m  Disk{$1}", "format": "{size-percentage-bar} {size-percentage<4} {size-used} / {size-total}", "folders": "/", "percent": {"type": ["num", "bar"]}},
+    {"type": "battery", "key": "\u001b[90m│\u001b[0m  \u001b[35m  Battery{$1}", "format": "{capacity-bar} {capacity<4} {?time-formatted}({time-formatted:18}){?}{/time-formatted}{status:18}{/}", "percent": {"type": ["num", "bar"]}},
+    {"type": "custom", "format": "\u001b[90m╰──────────────────────────────────────────────────────────╯\u001b[0m"}
+  ]
+}

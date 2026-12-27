@@ -13,7 +13,7 @@
 set -euo pipefail
 
 DOTFILES="$(cd "$(dirname "$0")" && pwd)"
-PACKAGES=(zsh git bin starship nvim ghostty rex lazygit)
+PACKAGES=(zsh git bin starship nvim ghostty rex lazygit atuin glow fastfetch)
 STAMP="$(date +%Y%m%d-%H%M%S)"
 
 say() { printf '\033[1;34m==>\033[0m %s\n' "$*"; }
@@ -129,6 +129,9 @@ done
 command -v stow >/dev/null || die "stow not found. Run: brew install stow  (or ./install.sh --brew)"
 
 mkdir -p "$HOME/.config" "$HOME/.local/bin" "$HOME/projects"
+# Must be a real directory: atuin keeps its history and key in ~/.atuin/data, and
+# stow would otherwise symlink the whole folder into this repo.
+mkdir -p "$HOME/.atuin"
 
 for pkg in "${selected[@]}"; do
   link_package "$pkg"

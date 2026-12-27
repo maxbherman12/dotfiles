@@ -1,0 +1,5 @@
+# ~/Library/Preferences/glow/glow.yml — managed by ~/dotfiles (stow package: glow)
+style: "tokyo-night"
+pager: true
+# No width on purpose: glow then fits the terminal (so splits wrap properly),
+# up to 120 columns. Setting width: 120 would force 120 even in a narrow split.

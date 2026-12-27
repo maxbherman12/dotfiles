@@ -13,6 +13,9 @@ Managed with [GNU stow](https://www.gnu.org/software/stow/). Each top-level dire
 | `ghostty`  | `~/.config/ghostty/config.ghostty`         |
 | `rex`      | `~/.config/rex/init.lua`; also runs `rex skill setup` (agent skill + hooks) if Rex is installed |
 | `lazygit`  | `~/Library/Application Support/lazygit/config.yml` (delta pager, `\|` cycles inline/side-by-side) |
+| `atuin`    | `~/.atuin/config.toml` (vim keys, compact panel) |
+| `glow`     | `~/Library/Preferences/glow/glow.yml` (tokyo-night, pager, fits the terminal up to 120 columns) |
+| `fastfetch` | `~/.config/fastfetch/config.jsonc` (system, network and resources panel) |
 
 ## New machine
 
@@ -40,11 +43,15 @@ Both pickers accept an initial query: `gp mai`, `lw auth`.
 | Tool | Usage |
 | ---- | ----- |
 | zoxide | `z dot` jumps to the best-matching dir you've visited, `zi` picks with fzf |
-| fzf | `Ctrl-R` history, `Ctrl-T` insert a file path, `Alt-C` cd into a subdir |
+| atuin | `Ctrl-R` searches shell history |
+| fzf | `Ctrl-T` insert a file path, `Alt-C` cd into a subdir |
 | autosuggestions | grey ghost text from history, `→` accepts (off by default; uncomment in `tools.zsh`) |
 | eza | `ls`, `ll` (long + git status), `la` (with hidden), `lt` (tree) |
 | bat | `cat` with syntax highlighting |
 | delta | git's pager: side-by-side diffs, `n`/`N` jump between files |
+| dust | `dust` shows disk usage as a tree, biggest dirs first |
+| glow | `glow README.md` renders markdown in the terminal |
+| fastfetch | `fastfetch` prints system info |
 
 Git aliases: `st`, `sw`, `co`, `lg` (graph log), `last`, `amend`, `undo` (soft-reset last commit), `unstage`.
 
@@ -56,6 +63,7 @@ Git aliases: `st`, `sw`, `co`, `lg` (graph log), `last`, `amend`, `undo` (soft-r
 - oil.nvim: `-` opens the parent dir, `<leader>-` floating oil, `nvim .` opens oil
 - yanky: `[y`/`]y` cycle yank history after a paste, `<leader>p` yank picker
 - treesitter-context: current function/component pinned at the top while scrolling
+- Markdown is styled like glow while you edit: `<leader>cg` swaps to glow's real output and back (`q` also goes back), `<leader>um` toggles the styling
 - claudecode.nvim (`<leader>a…`): `<leader>ac` toggle Claude, visual `<leader>as` send selection, `<leader>aa`/`<leader>ad` accept/deny diffs
 - First launch installs plugins; run `:Mason` to watch LSPs/debuggers install.
 - Commit `lazy-lock.json` after updating plugins so every machine matches.

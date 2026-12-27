@@ -1,0 +1,13 @@
+# ~/.atuin/config.toml — managed by ~/dotfiles (stow package: atuin)
+# All options: atuin default-config
+
+enter_accept = false          # Enter puts the command on the prompt instead of running it
+style = "compact"
+inline_height = 20
+workspaces = true             # allow filtering to the current git repo
+keymap_mode = "vim-insert"    # always vim keys: start typing, Esc for normal mode
+
+# By default Esc quits in insert mode; make it enter normal mode like vim.
+# In normal mode: j/k move, 1-9 pick by line number, Esc again quits.
+[keymap.vim-insert]
+"esc" = "vim-enter-normal"
