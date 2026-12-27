@@ -2,11 +2,20 @@
 # treehouse-pick — tabular fzf picker over every treehouse worktree in every pool.
 # Prints the selected worktree path. Used by the `lw` alias, which cds into it.
 #
+#   enter   cd into the highlighted worktree
+#   tab     mark worktrees
+#   ctrl-r  release (`treehouse return`) the marked/highlighted worktrees
+#
 # `treehouse status` only works inside a repo, so for each pool under the
 # treehouse root we run it from inside one of that pool's worktrees.
+#
+# Internal modes (used by fzf bindings):
+#   treehouse-pick --list            print the table
+#   treehouse-pick --release PATH..  return each worktree, then wait for a key
 set -euo pipefail
 
 root="${TREEHOUSE_ROOT:-$HOME/.treehouse}"
+self="${BASH_SOURCE[0]}"
 
 for cmd in treehouse fzf jq; do
   command -v "$cmd" >/dev/null || { echo "treehouse-pick: $cmd not installed" >&2; exit 1; }
@@ -37,20 +46,44 @@ rows() {
   done
 }
 
+# Pretty table for display (with ~ paths); raw path kept in a hidden tab field.
+render() {
+  local data="$1" table paths
+  table="$(printf 'REPO\tWT\tSTATUS\tBRANCH\tPATH\n%s\n' "$data" |
+    sed "s|$HOME|~|g" | column -t -s $'\t')"
+  paths="$(printf 'PATH\n%s\n' "$data" | cut -f5)"
+  paste -d $'\t' <(echo "$table") <(echo "$paths")
+}
+
+case "${1:-}" in
+  --list)
+    render "$(rows)"
+    exit 0
+    ;;
+  --release)
+    shift
+    for p in "$@"; do
+      echo "==> treehouse return $p"
+      treehouse return "$p" || echo "treehouse-pick: return failed for $p" >&2
+      echo
+    done
+    read -rsn1 -p 'press any key to continue' </dev/tty || true
+    exit 0
+    ;;
+esac
+
 data="$(rows)"
 [[ -n "$data" ]] || { echo "treehouse-pick: no worktrees found" >&2; exit 1; }
 
-# Pretty table for display (with ~ paths); raw path kept in a hidden tab field.
-table="$(printf 'REPO\tWT\tSTATUS\tBRANCH\tPATH\n%s\n' "$data" |
-  sed "s|$HOME|~|g" | column -t -s $'\t')"
-paths="$(printf 'PATH\n%s\n' "$data" | cut -f5)"
-
-paste -d $'\t' <(echo "$table") <(echo "$paths") |
+render "$data" |
   fzf --prompt='worktree> ' \
+      --header='enter: cd · tab: mark · ctrl-r: release' \
       --header-lines=1 \
+      --multi \
       --delimiter=$'\t' --with-nth=1 \
       --height=60% --reverse --border \
       --query="${1:-}" \
+      --bind="ctrl-r:execute(\"$self\" --release {+2})+clear-selection+reload(\"$self\" --list)" \
       --preview='git -C {2} status -sb 2>/dev/null; echo; git -C {2} log --oneline --color=always -15 2>/dev/null' \
       --preview-window='down,50%' |
-  cut -f2
+  head -1 | cut -f2
