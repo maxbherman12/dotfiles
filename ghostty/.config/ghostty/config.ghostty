@@ -6,6 +6,10 @@
 font-family = JetBrainsMono Nerd Font
 font-size = 14
 font-thicken = true
+# disable programming ligatures (!=, >=, <= ...)
+font-feature = -calt
+font-feature = -liga
+font-feature = -dlig
 
 # --- Theme --------------------------------------------------------------
 # list themes: ghostty +list-themes
