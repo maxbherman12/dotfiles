@@ -14,6 +14,7 @@ brew "zoxide"
 brew "eza"
 brew "bat"
 brew "git-delta"
+brew "difftastic"
 
 # Neovim / LazyVim
 brew "neovim"
